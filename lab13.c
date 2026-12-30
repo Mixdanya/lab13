@@ -85,17 +85,27 @@ int task2()
 int dz()
 {
     char line[256];
-    int c, i = 0, words = 0, in_word = 0;
-    printf("\nДомашнее задание\n");
+    char* first_comma;
+    char* last_comma;
+    char* p;
+    int c, words = 0, in_word = 0;
+    printf("\nДомашнее задание (вариант 20)\n");
     while ((c = getchar()) != '\n' && c != EOF)
     {
     }
-    printf("Введите строку текста: ");
+    printf("Введите строку текста с запятыми: ");
     if (fgets(line, (int)sizeof(line), stdin) == NULL) return 0;
     line[strcspn(line, "\r\n")] = '\0';
-    while (line[i] != '\0')
+    first_comma = strchr(line, ',');
+    last_comma = strrchr(line, ',');
+    if (first_comma == NULL || first_comma == last_comma)
     {
-        if (!isspace((unsigned char)line[i]))
+        printf("В строке меньше двух запятых.\n");
+        return 0;
+    }
+    for (p = first_comma + 1; p < last_comma; p++)
+    {
+        if (!isspace((unsigned char)*p) && *p != ',')
         {
             if (!in_word)
             {
@@ -107,9 +117,7 @@ int dz()
         {
             in_word = 0;
         }
-        i++;
     }
-    printf("Исходная строка: %s\n", line);
-    printf("Количество слов в строке: %d\n", words);
+    printf("Количество слов между первой и последней запятой: %d\n", words);
     return 0;
 }
